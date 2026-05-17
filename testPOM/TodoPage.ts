@@ -16,10 +16,9 @@ export class TodoPage {
     this.page = page;
     // input for creating new todos
     this.newTodo = page.getByPlaceholder('What needs to be done?');
-    // reusable testid locators
-    this.todoItems = page.getByTestId('todo-item');
-    this.todoTitle = page.getByTestId('todo-title');
-    this.todoCount = page.getByTestId('todo-count');
+    this.todoItems = page.locator('.todo-list li');
+    this.todoTitle = page.locator('.todo-list li label');
+    this.todoCount = page.locator('.todo-count');
     // other controls
     this.toggleAll = page.getByLabel('Mark all as complete');
     this.clearCompleted = page.getByRole('button', { name: 'Clear completed' });

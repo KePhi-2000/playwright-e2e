@@ -1,4 +1,5 @@
-import { test as base, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { createBdd, test as base } from 'playwright-bdd';
 import { RainbowUnicornPage } from '../testPOM/RainbowUnicornPage';
 import { TodoPage } from '../testPOM/TodoPage';
 
@@ -19,3 +20,4 @@ export const test = base.extend<Fixtures>({
 });
 
 export { expect };
+export const { Given, When, Then } = createBdd(test);

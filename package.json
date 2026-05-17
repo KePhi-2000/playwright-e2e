@@ -3,12 +3,17 @@
   "version": "1.0.0",
   "description": "Playwrite Playground",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "npm run bddgen && playwright test",
+    "test:bdd": "npm run bddgen && playwright test --project=chromium-bdd --project=firefox-bdd --project=webkit-bdd"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.58.2",
-    "@types/node": "^22.13.8"
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^22.13.8",
+    "playwright-bdd": "^8.5.1"
   }
 }

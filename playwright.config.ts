@@ -1,4 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+
+const bddTestDir = defineBddConfig({
+  features: 'tests/gherkin/*.feature',
+  steps: ['fixtures/fixturesList.ts', 'tests/steps/*.ts'],
+  outputDir: 'tests/.features-gen',
+});
 
 /**
  * Read environment variables from file.
@@ -12,7 +19,6 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -37,16 +43,40 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testDir: './tests',
+      testMatch: '**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testDir: './tests',
+      testMatch: '**/*.spec.ts',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testDir: './tests',
+      testMatch: '**/*.spec.ts',
+      use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'chromium-bdd',
+      testDir: bddTestDir,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
+      name: 'firefox-bdd',
+      testDir: bddTestDir,
+      use: { ...devices['Desktop Firefox'] },
+    },
+
+    {
+      name: 'webkit-bdd',
+      testDir: bddTestDir,
       use: { ...devices['Desktop Safari'] },
     },
 
