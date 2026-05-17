@@ -1,4 +1,7 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, selectors } from '@playwright/test';
+
+const PROJECT_TEST_ID_ATTRIBUTE = 'data-automation-id';
+const TODO_TEST_ID_ATTRIBUTE = 'data-testid';
 
 export class TodoPage {
   readonly page: Page;
@@ -14,15 +17,19 @@ export class TodoPage {
 
   constructor(page: Page) {
     this.page = page;
-    // input for creating new todos
+
+    selectors.setTestIdAttribute(TODO_TEST_ID_ATTRIBUTE);
+    try {
+      this.todoItems = page.getByTestId('todo-item');
+      this.todoTitle = page.getByTestId('todo-title');
+      this.todoCount = page.getByTestId('todo-count');
+    } finally {
+      selectors.setTestIdAttribute(PROJECT_TEST_ID_ATTRIBUTE);
+    }
+
     this.newTodo = page.getByPlaceholder('What needs to be done?');
-    this.todoItems = page.locator('.todo-list li');
-    this.todoTitle = page.locator('.todo-list li label');
-    this.todoCount = page.locator('.todo-count');
-    // other controls
     this.toggleAll = page.getByLabel('Mark all as complete');
     this.clearCompleted = page.getByRole('button', { name: 'Clear completed' });
-    // filters
     this.allLink = page.getByRole('link', { name: 'All' });
     this.activeLink = page.getByRole('link', { name: 'Active' });
     this.completedLink = page.getByRole('link', { name: 'Completed' });
