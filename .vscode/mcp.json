@@ -1,0 +1,13 @@
+{
+	"servers": {
+		"Blender MCP Stdio": {
+			"type": "stdio",
+			"command": "C:\\Users\\phili\\AppData\\Roaming\\Python\\Python312\\Scripts\\blender-mcp.exe",
+			"args": [
+				"--transport",
+				"stdio"
+			]
+		}
+	},
+	"inputs": []
+}
