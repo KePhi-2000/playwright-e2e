@@ -3,255 +3,255 @@ import { test } from "../../steps/fixtures.ts";
 
 test.describe('Todo App', () => {
 
-  test.beforeEach('Background', async ({ Given, page }, testInfo) => { if (testInfo.error) return;
-    await Given('I navigate to the TodoMVC app', null, { page }); 
+  test.beforeEach('Background', async ({ Given, todoApp }, testInfo) => { if (testInfo.error) return;
+    await Given('I navigate to the TodoMVC app', null, { todoApp }); 
   });
   
   test.describe('New Todo', () => {
 
-    test('should allow me to add todo items', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await And('I add a todo item "feed the cat"', null, { page }); 
-      await Then('the list should have exactly 2 items', null, { page }); 
-      await And('the list should contain "buy some cheese" and "feed the cat"', null, { page }); 
-      await And('local storage should have 2 todos', null, { page }); 
+    test('should allow me to add todo items', async ({ When, Then, And, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await And('I add a todo item "feed the cat"', null, { todoApp }); 
+      await Then('the list should have exactly 2 items', null, { todoApp }); 
+      await And('the list should contain "buy some cheese" and "feed the cat"', null, { todoApp }); 
+      await And('local storage should have 2 todos', null, { todoApp }); 
     });
 
-    test('should clear text input field when an item is added', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await Then('the text input field should be empty', null, { page }); 
-      await And('local storage should have 1 todos', null, { page }); 
+    test('should clear text input field when an item is added', async ({ When, Then, And, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await Then('the text input field should be empty', null, { todoApp }); 
+      await And('local storage should have 1 todos', null, { todoApp }); 
     });
 
-    test('should append new items to the bottom of the list', async ({ When, Then, And, page }) => { 
-      await When('I create the default todos', null, { page }); 
-      await Then('the todo count should say "3 items left"', null, { page }); 
-      await And('the list should contain exactly the default todos', null, { page }); 
-      await And('local storage should have 3 todos', null, { page }); 
+    test('should append new items to the bottom of the list', async ({ When, Then, And, page, todoApp }) => { 
+      await When('I create the default todos', null, { todoApp }); 
+      await Then('the todo count should say "3 items left"', null, { page, todoApp }); 
+      await And('the list should contain exactly the default todos', null, { todoApp }); 
+      await And('local storage should have 3 todos', null, { todoApp }); 
     });
 
   });
 
   test.describe('Mark all as completed', () => {
 
-    test('should allow me to mark all items as completed', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the "Mark all as complete" checkbox', null, { page }); 
-      await Then('all items should have the "completed" class', null, { page }); 
-      await And('local storage should have 3 completed todos', null, { page }); 
+    test('should allow me to mark all items as completed', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the "Mark all as complete" checkbox', null, { todoApp }); 
+      await Then('all items should have the "completed" class', null, { todoApp }); 
+      await And('local storage should have 3 completed todos', null, { todoApp }); 
     });
 
-    test('should allow me to clear the complete state of all items', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the "Mark all as complete" checkbox', null, { page }); 
-      await And('I uncheck the "Mark all as complete" checkbox', null, { page }); 
-      await Then('no items should have the "completed" class', null, { page }); 
+    test('should allow me to clear the complete state of all items', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the "Mark all as complete" checkbox', null, { todoApp }); 
+      await And('I uncheck the "Mark all as complete" checkbox', null, { todoApp }); 
+      await Then('no items should have the "completed" class', null, { todoApp }); 
     });
 
-    test('complete all checkbox should update state when items are completed / cleared', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the "Mark all as complete" checkbox', null, { page }); 
-      await Then('the "Mark all as complete" checkbox should be checked', null, { page }); 
-      await And('local storage should have 3 completed todos', null, { page }); 
-      await When('I uncheck the first todo item', null, { page }); 
-      await Then('the "Mark all as complete" checkbox should not be checked', null, { page }); 
-      await When('I check the first todo item', null, { page }); 
-      await Then('local storage should have 3 completed todos', null, { page }); 
-      await And('the "Mark all as complete" checkbox should be checked', null, { page }); 
+    test('complete all checkbox should update state when items are completed / cleared', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the "Mark all as complete" checkbox', null, { todoApp }); 
+      await Then('the "Mark all as complete" checkbox should be checked', null, { todoApp }); 
+      await And('local storage should have 3 completed todos', null, { todoApp }); 
+      await When('I uncheck the first todo item', null, { todoApp }); 
+      await Then('the "Mark all as complete" checkbox should not be checked', null, { todoApp }); 
+      await When('I check the first todo item', null, { todoApp }); 
+      await Then('local storage should have 3 completed todos', null, { todoApp }); 
+      await And('the "Mark all as complete" checkbox should be checked', null, { todoApp }); 
     });
 
   });
 
   test.describe('Item', () => {
 
-    test('should allow me to mark items as complete', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await And('I add a todo item "feed the cat"', null, { page }); 
-      await And('I check the first todo item', null, { page }); 
-      await Then('the first todo item should have the "completed" class', null, { page }); 
-      await And('the second todo item should not have the "completed" class', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await Then('the first todo item should have the "completed" class', null, { page }); 
-      await And('the second todo item should have the "completed" class', null, { page }); 
+    test('should allow me to mark items as complete', async ({ When, Then, And, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await And('I add a todo item "feed the cat"', null, { todoApp }); 
+      await And('I check the first todo item', null, { todoApp }); 
+      await Then('the first todo item should have the "completed" class', null, { todoApp }); 
+      await And('the second todo item should not have the "completed" class', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await Then('the first todo item should have the "completed" class', null, { todoApp }); 
+      await And('the second todo item should have the "completed" class', null, { todoApp }); 
     });
 
-    test('should allow me to un-mark items as complete', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await And('I add a todo item "feed the cat"', null, { page }); 
-      await And('I check the first todo item', null, { page }); 
-      await Then('the first todo item should have the "completed" class', null, { page }); 
-      await And('the second todo item should not have the "completed" class', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
-      await When('I uncheck the first todo item', null, { page }); 
-      await Then('the first todo item should not have the "completed" class', null, { page }); 
-      await And('the second todo item should not have the "completed" class', null, { page }); 
-      await And('local storage should have 0 completed todos', null, { page }); 
+    test('should allow me to un-mark items as complete', async ({ When, Then, And, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await And('I add a todo item "feed the cat"', null, { todoApp }); 
+      await And('I check the first todo item', null, { todoApp }); 
+      await Then('the first todo item should have the "completed" class', null, { todoApp }); 
+      await And('the second todo item should not have the "completed" class', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
+      await When('I uncheck the first todo item', null, { todoApp }); 
+      await Then('the first todo item should not have the "completed" class', null, { todoApp }); 
+      await And('the second todo item should not have the "completed" class', null, { todoApp }); 
+      await And('local storage should have 0 completed todos', null, { todoApp }); 
     });
 
-    test('should allow me to edit an item', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await Then('the edit input should have the value "feed the cat"', null, { page }); 
-      await When('I edit the second todo item to be "buy some sausages" and press Enter', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { page }); 
-      await And('local storage should contain "buy some sausages"', null, { page }); 
+    test('should allow me to edit an item', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await Then('the edit input should have the value "feed the cat"', null, { todoApp }); 
+      await When('I edit the second todo item to be "buy some sausages" and press Enter', null, { todoApp }); 
+      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { todoApp }); 
+      await And('local storage should contain "buy some sausages"', null, { todoApp }); 
     });
 
   });
 
   test.describe('Editing', () => {
 
-    test('should hide other controls when editing', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await Then('the checkbox of the second todo item should not be visible', null, { page }); 
-      await And('the label of the second todo item should not be visible', null, { page }); 
-      await And('local storage should have 3 todos', null, { page }); 
+    test('should hide other controls when editing', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await Then('the checkbox of the second todo item should not be visible', null, { todoApp }); 
+      await And('the label of the second todo item should not be visible', null, { todoApp }); 
+      await And('local storage should have 3 todos', null, { todoApp }); 
     });
 
-    test('should save edits on blur', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await And('I edit the second todo item to be "buy some sausages" and trigger blur', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { page }); 
-      await And('local storage should contain "buy some sausages"', null, { page }); 
+    test('should save edits on blur', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await And('I edit the second todo item to be "buy some sausages" and trigger blur', null, { todoApp }); 
+      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { todoApp }); 
+      await And('local storage should contain "buy some sausages"', null, { todoApp }); 
     });
 
-    test('should trim entered text', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await And('I edit the second todo item to be "    buy some sausages    " and press Enter', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { page }); 
-      await And('local storage should contain "buy some sausages"', null, { page }); 
+    test('should trim entered text', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await And('I edit the second todo item to be "    buy some sausages    " and press Enter', null, { todoApp }); 
+      await Then('the list should contain exactly "buy some cheese", "buy some sausages", "book a doctors appointment"', null, { todoApp }); 
+      await And('local storage should contain "buy some sausages"', null, { todoApp }); 
     });
 
-    test('should remove the item if an empty text string was entered', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await And('I edit the second todo item to be "" and press Enter', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { page }); 
+    test('should remove the item if an empty text string was entered', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await And('I edit the second todo item to be "" and press Enter', null, { todoApp }); 
+      await Then('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { todoApp }); 
     });
 
-    test('should cancel edits on escape', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I double click the second todo item', null, { page }); 
-      await And('I edit the second todo item to be "buy some sausages" and press Escape', null, { page }); 
-      await Then('the list should contain exactly the default todos', null, { page }); 
+    test('should cancel edits on escape', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I double click the second todo item', null, { todoApp }); 
+      await And('I edit the second todo item to be "buy some sausages" and press Escape', null, { todoApp }); 
+      await Then('the list should contain exactly the default todos', null, { todoApp }); 
     });
 
   });
 
   test.describe('Counter', () => {
 
-    test('should display the current number of todo items', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await Then('the todo count should contain "1"', null, { page }); 
-      await When('I add a todo item "feed the cat"', null, { page }); 
-      await Then('the todo count should contain "2"', null, { page }); 
-      await And('local storage should have 2 todos', null, { page }); 
+    test('should display the current number of todo items', async ({ When, Then, And, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await Then('the todo count should contain "1"', null, { todoApp }); 
+      await When('I add a todo item "feed the cat"', null, { todoApp }); 
+      await Then('the todo count should contain "2"', null, { todoApp }); 
+      await And('local storage should have 2 todos', null, { todoApp }); 
     });
 
   });
 
   test.describe('Clear completed button', () => {
 
-    test('should display the correct text', async ({ Given, When, Then, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the toggle for the first item', null, { page }); 
-      await Then('the "Clear completed" button should be visible', null, { page }); 
+    test('should display the correct text', async ({ Given, When, Then, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the toggle for the first item', null, { todoApp }); 
+      await Then('the "Clear completed" button should be visible', null, { todoApp }); 
     });
 
-    test('should remove completed items when clicked', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await And('I click the "Clear completed" button', null, { page }); 
-      await Then('the list should have exactly 2 items', null, { page }); 
-      await And('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { page }); 
+    test('should remove completed items when clicked', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await And('I click the "Clear completed" button', null, { todoApp }); 
+      await Then('the list should have exactly 2 items', null, { todoApp }); 
+      await And('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { todoApp }); 
     });
 
-    test('should be hidden when there are no items that are completed', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await When('I check the toggle for the first item', null, { page }); 
-      await And('I click the "Clear completed" button', null, { page }); 
-      await Then('the "Clear completed" button should be hidden', null, { page }); 
+    test('should be hidden when there are no items that are completed', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await When('I check the toggle for the first item', null, { todoApp }); 
+      await And('I click the "Clear completed" button', null, { todoApp }); 
+      await Then('the "Clear completed" button should be hidden', null, { todoApp }); 
     });
 
   });
 
   test.describe('Persistence', () => {
 
-    test('should persist its data', async ({ When, Then, And, page }) => { 
-      await When('I add a todo item "buy some cheese"', null, { page }); 
-      await And('I add a todo item "feed the cat"', null, { page }); 
-      await And('I check the first todo item', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "feed the cat"', null, { page }); 
-      await And('the first todo item checkbox should be checked', null, { page }); 
-      await And('the first item has "completed" class and second has not', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
+    test('should persist its data', async ({ When, Then, And, page, todoApp }) => { 
+      await When('I add a todo item "buy some cheese"', null, { todoApp }); 
+      await And('I add a todo item "feed the cat"', null, { todoApp }); 
+      await And('I check the first todo item', null, { todoApp }); 
+      await Then('the list should contain exactly "buy some cheese", "feed the cat"', null, { todoApp }); 
+      await And('the first todo item checkbox should be checked', null, { todoApp }); 
+      await And('the first item has "completed" class and second has not', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
       await When('I reload the page', null, { page }); 
-      await Then('the list should contain exactly "buy some cheese", "feed the cat"', null, { page }); 
-      await And('the first todo item checkbox should be checked', null, { page }); 
-      await And('the first item has "completed" class and second has not', null, { page }); 
+      await Then('the list should contain exactly "buy some cheese", "feed the cat"', null, { todoApp }); 
+      await And('the first todo item checkbox should be checked', null, { todoApp }); 
+      await And('the first item has "completed" class and second has not', null, { todoApp }); 
     });
 
   });
 
   test.describe('Routing', () => {
 
-    test('should allow me to display active items', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await And('local storage should contain "buy some cheese"', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
-      await And('I click the "Active" link', null, { page }); 
-      await Then('the list should have exactly 2 items', null, { page }); 
-      await And('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { page }); 
+    test('should allow me to display active items', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await And('local storage should contain "buy some cheese"', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
+      await And('I click the "Active" link', null, { todoApp }); 
+      await Then('the list should have exactly 2 items', null, { todoApp }); 
+      await And('the list should contain exactly "buy some cheese", "book a doctors appointment"', null, { todoApp }); 
     });
 
-    test('should respect the back button', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await And('local storage should contain "buy some cheese"', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
-      await And('I click the "All" link', null, { page }); 
-      await Then('the list should have exactly 3 items', null, { page }); 
-      await When('I click the "Active" link', null, { page }); 
-      await And('I click the "Completed" link', null, { page }); 
-      await Then('the list should have exactly 1 items', null, { page }); 
+    test('should respect the back button', async ({ Given, When, Then, And, page, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await And('local storage should contain "buy some cheese"', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
+      await And('I click the "All" link', null, { todoApp }); 
+      await Then('the list should have exactly 3 items', null, { todoApp }); 
+      await When('I click the "Active" link', null, { todoApp }); 
+      await And('I click the "Completed" link', null, { todoApp }); 
+      await Then('the list should have exactly 1 items', null, { todoApp }); 
       await When('I go back', null, { page }); 
-      await Then('the list should have exactly 2 items', null, { page }); 
+      await Then('the list should have exactly 2 items', null, { todoApp }); 
       await When('I go back', null, { page }); 
-      await Then('the list should have exactly 3 items', null, { page }); 
+      await Then('the list should have exactly 3 items', null, { todoApp }); 
     });
 
-    test('should allow me to display completed items', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await And('local storage should contain "buy some cheese"', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
-      await And('I click the "Completed" link', null, { page }); 
-      await Then('the list should have exactly 1 items', null, { page }); 
+    test('should allow me to display completed items', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await And('local storage should contain "buy some cheese"', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
+      await And('I click the "Completed" link', null, { todoApp }); 
+      await Then('the list should have exactly 1 items', null, { todoApp }); 
     });
 
-    test('should allow me to display all items', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await And('local storage should contain "buy some cheese"', null, { page }); 
-      await When('I check the second todo item', null, { page }); 
-      await And('local storage should have 1 completed todos', null, { page }); 
-      await And('I click the "Active" link', null, { page }); 
-      await And('I click the "Completed" link', null, { page }); 
-      await And('I click the "All" link', null, { page }); 
-      await Then('the list should have exactly 3 items', null, { page }); 
+    test('should allow me to display all items', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await And('local storage should contain "buy some cheese"', null, { todoApp }); 
+      await When('I check the second todo item', null, { todoApp }); 
+      await And('local storage should have 1 completed todos', null, { todoApp }); 
+      await And('I click the "Active" link', null, { todoApp }); 
+      await And('I click the "Completed" link', null, { todoApp }); 
+      await And('I click the "All" link', null, { todoApp }); 
+      await Then('the list should have exactly 3 items', null, { todoApp }); 
     });
 
-    test('should highlight the currently applied filter', async ({ Given, When, Then, And, page }) => { 
-      await Given('I create the default todos', null, { page }); 
-      await And('local storage should contain "buy some cheese"', null, { page }); 
-      await Then('the "All" link should have the "selected" class', null, { page }); 
-      await When('I click the "Active" link', null, { page }); 
-      await Then('the "Active" link should have the "selected" class', null, { page }); 
-      await When('I click the "Completed" link', null, { page }); 
-      await Then('the "Completed" link should have the "selected" class', null, { page }); 
+    test('should highlight the currently applied filter', async ({ Given, When, Then, And, todoApp }) => { 
+      await Given('I create the default todos', null, { todoApp }); 
+      await And('local storage should contain "buy some cheese"', null, { todoApp }); 
+      await Then('the "All" link should have the "selected" class', null, { todoApp }); 
+      await When('I click the "Active" link', null, { todoApp }); 
+      await Then('the "Active" link should have the "selected" class', null, { todoApp }); 
+      await When('I click the "Completed" link', null, { todoApp }); 
+      await Then('the "Completed" link should have the "selected" class', null, { todoApp }); 
     });
 
   });
