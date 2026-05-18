@@ -1,4 +1,5 @@
-import { test as base } from '../fixtures/fixturesList';
+import { test } from '../fixtures/fixturesList';
 import { createBdd } from 'playwright-bdd';
 
-export const { Given, When, Then } = createBdd(base);
+export const { Given, When, Then } = createBdd(test);
+export { test };
